@@ -50,7 +50,6 @@
   "description": "ERP, CRM, Microsoft 365 and business systems consultant bridging Computer Science and MBA Systems & Operations Management. Dubai-based, working internationally across 18+ client engagements.",
   "url": "https://shahulhameed.site",
   "image": "https://shahulhameed.site/images/about-photo.jpg",
-  "email": "mailto:shahulofficial16@gmail.com",
   "knowsAbout": ["Odoo", "Zoho One", "HubSpot CRM", "Microsoft 365", "SAP S/4HANA", "Business Process Analysis", "Power BI", "Enterprise Networking"],
   "address": {"@type": "PostalAddress", "addressCountry": "AE", "addressRegion": "Dubai"},
   "sameAs": ["https://linkedin.com/in/shahulhameed16","https://github.com/Shahul16"],
@@ -2239,9 +2238,9 @@ footer a:hover{color:var(--gold)}
         <div class="af-chips"></div>
       </div>
       <div class="direct-links">
-        <a class="c-link" href="mailto:shahulofficial16@gmail.com">
-          <span class="c-link-icon">@</span>
-          <span>shahulofficial16@gmail.com</span>
+        <a class="c-link" href="#lead-form" onclick="const f=document.getElementById('lf-name');if(f)setTimeout(()=>f.focus(),350)">
+          <span class="c-link-icon">→</span>
+          <span>Send a message via the contact form</span>
         </a>
       </div>
       <div class="follow-row" style="margin-top:1.2rem">
@@ -2416,11 +2415,11 @@ document.getElementById('lead-form').addEventListener('submit', async function(e
       if(typeof gtag === 'function') gtag('event','generate_lead',{method:'hubspot_form'});
     } else {
       const err = await res.json().catch(()=>({}));
-      status.className='lf-status err'; status.textContent = 'Could not send — please email shahulofficial16@gmail.com instead.';
+      status.className='lf-status err'; status.textContent = 'Could not send — please message me on LinkedIn instead.';
       console.error('HubSpot form error', err);
     }
   }catch(ex){
-    status.className='lf-status err'; status.textContent = 'Network error — please email shahulofficial16@gmail.com instead.';
+    status.className='lf-status err'; status.textContent = 'Network error — please message me on LinkedIn instead.';
   }finally{ btn.disabled = false; }
 });
 
@@ -2535,15 +2534,17 @@ document.getElementById('lead-form').addEventListener('submit', async function(e
         if(typeof gtag==='function') gtag('event','contact',{method:'linkedin_assistant'});
       });
       chips.appendChild(li);
-      if(opts && opts.formChip){
-        const talk=document.createElement('button'); talk.type='button'; talk.className='af-chip'; talk.textContent='Leave a message \u2192';
-        talk.addEventListener('click',function(){
-          typeThen('Drop your details in the form here \u2014 it goes straight to Shahul.',function(){
-            const f=document.getElementById('lf-name'); if(f) f.focus();
-          });
+      const talk=document.createElement('button'); talk.type='button'; talk.className='af-chip'; talk.textContent='Leave a message \u2192';
+      talk.addEventListener('click',function(){
+        typeThen('Taking you to the message form \u2014 it goes straight to Shahul.',function(){
+          if(panel && !panel.hidden) setOpen(false);
+          const form=document.getElementById('lead-form');
+          if(form) form.scrollIntoView({behavior:'smooth',block:'center'});
+          const f=document.getElementById('lf-name');
+          if(f) setTimeout(function(){ f.focus(); }, 350);
         });
-        chips.appendChild(talk);
-      }
+      });
+      chips.appendChild(talk);
     }
     typeThen(opts && opts.greeting ? opts.greeting : "Hi \u2014 I'm Shahul's portfolio assistant. Ask me anything below.", buildChips);
   }
